@@ -13,9 +13,7 @@ type arg struct {
 }
 
 func (me arg) hasZeroValue() bool {
-	return reflect.DeepEqual(
-		reflect.Zero(me.value.Type()).Interface(),
-		me.value.Interface())
+	return me.value.IsZero()
 }
 
 // showDefault reports whether the usage text should include the option's default value. Non-zero
