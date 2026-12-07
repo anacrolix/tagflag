@@ -79,7 +79,7 @@ func writeOptionUsage(w io.Writer, flags []arg) {
 		fmt.Fprint(tw, "  ")
 		fmt.Fprintf(tw, "%s%s", flagPrefix, f.name)
 		help := f.help
-		if !f.hasZeroValue() {
+		if f.showDefault() {
 			if help != "" {
 				help += " "
 			}
